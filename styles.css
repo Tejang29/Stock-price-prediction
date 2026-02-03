@@ -1,0 +1,260 @@
+:root {
+  --bg:#0b1220;
+  --panel:#0f1724;
+  --text:#dbe7f0;
+  --muted:#8892a6;
+  --positive:#22c55e;
+  --negative:#ef4444;
+  --accent:#5eead4;
+  --glass:rgba(255,255,255,0.03);
+}
+
+/* LIGHT MODE VARIABLES */
+.light {
+  --bg:#f4f7fb;
+  --panel:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --glass:rgba(0,0,0,0.06);
+}
+
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+}
+
+.header{
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  background:var(--panel);
+}
+.logo{
+  width:46px;height:46px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),#60a5fa);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#001018;font-size:20px;
+  
+}
+.title-block{margin-left:14px}
+.title-block h1{margin:0;font-size:22px}
+.subtitle{margin:0;color:var(--muted);font-size:13px}
+
+.ticker-wrapper{
+  overflow:hidden;
+  background:var(--panel);
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,0.03)
+}
+.ticker-line{
+  display:flex;
+  gap:12px;
+  animation:ticker 30s linear infinite
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-card{
+  min-width:170px;
+  padding:12px;
+  background:var(--glass);
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+.input-panel{
+  display:flex;
+  gap:12px;
+  padding:16px;
+  background:var(--panel);
+  border-bottom:1px solid rgba(255,255,255,0.03)
+}
+.input-panel input, .input-panel select {
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  padding:10px;
+  border-radius:8px;
+  color:var(--text);
+  min-width:170px
+}
+.btn{
+  background:var(--accent);
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  color:#001018
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:20px;
+  padding:20px
+}
+
+.card{
+  background:var(--panel);
+  padding:18px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.02);
+  box-shadow:0 8px 30px rgba(0,0,0,0.4)
+}
+.section-header{
+  color:var(--muted);
+  margin-bottom:12px
+}
+/* Fix dropdown menu white background */
+select {
+  background-color: #0f1724 !important; 
+  color: #dbe7f0 !important;
+}
+
+select option {
+  background-color: #0f1724 !important;
+  color: #dbe7f0 !important;
+  padding: 10px;
+  border: none;
+}
+
+.forecast-boxes{
+  display:flex;
+  gap:12px;
+  margin-top:12px
+}
+.small-card{
+  flex:1;
+  background:rgba(255,255,255,0.02);
+  padding:18px;
+  border-radius:10px
+}
+.label{
+  color:var(--muted);
+  font-size:13px
+}
+
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px
+}
+.list-item{
+  display:flex;
+  justify-content:space-between;
+  padding:12px;
+  background:rgba(255,255,255,0.02);
+  border-radius:8px
+}
+.list-item .symbol{font-weight:700}
+
+/* ---------- MODAL ------------ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #0f1724;
+  padding: 20px;
+  width: 350px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+}
+
+.closeBtn {
+  float: right;
+  cursor: pointer;
+  font-size: 22px;
+  color: #888;
+}
+
+.modal-row {
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- EXTRA IMPROVEMENTS FOR INTRADAY ------------ */
+
+/* Tooltip (hover) style — more visible */
+.js-plotly-plot .hoverlayer .hovertext text {
+  fill: #00eaff !important;
+  font-size: 14px !important;
+  font-weight: 600;
+}
+
+/* Tooltip box visible */
+.js-plotly-plot .hoverlayer .hovertext {
+  background: rgba(10,20,35,0.9) !important;
+  border: 1px solid #00eaff !important;
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+}
+
+/* Make intraday chart area more spacious */
+#intradayChart {
+  height: 520px !important;
+}
+/* --------- PREMIUM BREAKOUT CARD --------- */
+.breakout-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border-left: 4px solid transparent;
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.breakout-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.08);
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  padding: 4px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.row-mid {
+  margin-top: 6px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cbd5e1;
+}
+
+.arrow {
+  font-size: 16px;
+}
+/* Fix input background color */
+.input-panel input {
+  background-color: #0f1724 !important;   /* dark navy */
+  color: #115081 !important;              /* light text */
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+
+.input-panel input::placeholder {
+  color: #8892a6 !important;               /* muted grey */
+}
+
+

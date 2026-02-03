@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STOXENTIA.in</title>
+
+  <link href="styles.css" rel="stylesheet" />
+  <!-- Plotly CDN -->
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">📈
+    </div>
+    <div class="title-block">
+      <h1>STOXENTIA</h1>
+      <p class="subtitle">Live Charts · Predictions · Market Insights</p>
+    </div>
+    <button id="themeToggle" class="btn" style="margin-left:auto; padding:8px 14px;">
+  🌙 Dark
+</button>
+
+  </header>
+
+  <div class="ticker-wrapper">
+    <div class="ticker-line" id="tickerLine"></div>
+  </div>
+
+  <div class="input-panel">
+    <input id="inputSymbol" placeholder="Enter stock symbol (e.g., RELIANCE)" />
+    <select id="inputExchange">
+      <option value="NSE">NSE</option>
+      <option value="BSE">BSE</option>
+      <option value="">GLOBAL</option>
+    </select>
+    <input id="inputDays" type="number" min="7" max="365" value="30" />
+    <button id="btnPredict" class="btn">Predict</button>
+  </div>
+
+  <div class="grid">
+    <div class="left">
+      <div class="card">
+        <div class="section-header"><span id="forecastTitle">Daily Forecast</span></div>
+        <div id="dailyForecastChart" style="height:420px;"></div>
+        <button id="btnDownloadCSV" class="btn" style="margin-top:10px;">
+  Download Forecast CSV
+</button>
+
+
+        <div class="forecast-boxes">
+          <div class="small-card">
+            <p class="label">Current</p>
+            <h2 id="forecastCurrentValue">—</h2>
+          </div>
+          <div class="small-card">
+            <p class="label">Predicted</p>
+            <h2 id="forecastPredictedValue">—</h2>
+          </div>
+          <div class="small-card">
+            <p class="label">Confidence</p>
+            <h2 id="forecastConfidence">—</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">Intraday Chart (5m)</div>
+        <div id="intradayChart" style="height:220px;"></div>
+      </div>
+
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div class="section-header">Top Movers</div>
+        <div id="topMoversContainer" class="list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">Breakout Scanner</div>
+        <div id="breakoutScannerContainer" class="list"></div>
+      </div>
+    </div>
+  </div>
+  <!-- STOCK INFO MODAL -->
+<div id="stockModal" class="modal">
+  <div class="modal-content">
+    <span class="closeBtn" onclick="closeModal()">&times;</span>
+
+    <h2 id="modalName">—</h2>
+
+    <div class="modal-row">
+      <strong>Price:</strong> <span id="modalPrice">—</span>
+    </div>
+    <div class="modal-row">
+      <strong>PE Ratio:</strong> <span id="modalPe">—</span>
+    </div>
+    <div class="modal-row">
+      <strong>Market Cap:</strong> <span id="modalMarketCap">—</span>
+    </div>
+  </div>
+</div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
